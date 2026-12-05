@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b32">
+<title>Тарихи мекен – виртуалды саяхат</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f2f5f3;
+ color:#183238;
+}
+header{
+ background:#102b32;
+ color:white;
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:bold}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin-left:18px;
+ font-size:14px;
+}
+.hero{
+ background:linear-gradient(120deg,#102b32,#286b60);
+ color:white;
+ padding:65px 8%;
+ text-align:center;
+}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero p{font-size:17px;line-height:1.6}
+.hero button,.place button{
+ border:0;
+ background:#e5b95c;
+ color:#183238;
+ padding:13px 23px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+}
+main{max-width:1100px;margin:auto;padding:35px 18px}
+h2{text-align:center;margin-bottom:25px}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+.place{
+ background:white;
+ border-radius:13px;
+ overflow:hidden;
+ box-shadow:0 3px 12px #00000012;
+ padding-bottom:20px;
+}
+.place .picture{
+ height:145px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:65px;
+ background:linear-gradient(135deg,#d9e7dc,#b6cbbb);
+}
+.place h3,.place p{margin:15px}
+.place p{color:#647477;line-height:1.5}
+.place button{margin-left:15px}
+#info{
+ display:none;
+ background:white;
+ padding:25px;
+ border-radius:12px;
+ margin-top:25px;
+ line-height:1.7;
+}
+#info button{background:#102b32;color:white}
+footer{
+ background:#102b32;
+ color:white;
+ text-align:center;
+ padding:22px;
+ margin-top:35px;
+}
+@media(max-width:600px){
+ .hero h1{font-size:28px}
+ nav a{margin-left:8px}
+}
+.place .picture img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+</style>
+<script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+<body>
+
+<header>
+ <div class="logo">🏛️ ТАРИХИ МЕКЕН</div>
+ <nav>
+  <a href="#places">Зерттеу</a>
+  <a href="#about">Жоба туралы</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>Тарихқа виртуалды саяхат!</h1>
+ <p>Қазақстанның тарихи орындарын телефон арқылы зертте.<br>
+ Өткенге саяхат жасап, тарихты жаңаша таны!</p>
+ <button onclick="document.getElementById('places').scrollIntoView({behavior:'smooth'})">
+ Саяхатты бастау
+ </button>
+</section>
+
+<main>
+ <h2 id="places">Қазақстанның тарихи орындары</h2>
+
+ <div class="cards">
+
+  <div class="place">
+   <div class="picture">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mausoleum_of_Khoja_Ahmed_Yasawi.jpg">
+</div>
+   <h3>Қожа Ахмет Ясауи кесенесі</h3>
+   <p>Түркістан қаласындағы әйгілі тарихи сәулет ескерткіші.</p>
+   <button onclick="showInfo(0)">Зерттеу</button>
+  </div>
+
+  <div class="place">
+   <div class="picture">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Otrar_aerial_view_from_May_2016.jpg">
+</div>
+   <h3>Отырар қалашығы</h3>
+   <p>Ұлы Жібек жолы бойындағы көне қалалардың бірі.</p>
+   <button onclick="showInfo(1)">Зерттеу</button>
+  </div>
+
+  <div class="place">
+   <div class="picture">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tamgaly_Petroglyphs_Deer_and_Circle_signs.jpg">
+</div>
+   <h3>Таңбалы петроглифтері</h3>
+   <p>Ежелгі адамдар қалдырған жартастағы суреттер.</p>
+   <button onclick="showInfo(2)">Зерттеу</button>
+  </div>
+
+  <div class="place">
+   <div class="picture">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Saraishik.JPG">
+</div>
+   <h3>Сарайшық қалашығы</h3>
+   <p>Орта ғасырлардағы маңызды тарихи қала.</p>
+   <button onclick="showInfo(3)">Зерттеу</button>
+  </div>
+
+ </div>
+
+ <section id="vr" style="margin:30px 0;">
+  <h2>🌍 360° виртуалды саяхат</h2>
+  <p style="text-align:center;">
+    Тінтуірмен немесе телефон экранын сипап,
+    айналаңызды зерттеңіз.
+  </p>
+
+  <a-scene embedded
+    style="width:100%;height:380px;border-radius:15px;overflow:hidden;"
+    vr-mode-ui="enabled: true">
+
+    <a-assets>
+      <img id="panorama"
+        crossorigin="anonymous"
+        src="https://cdn.aframe.io/360-image-gallery-boilerplate/img/sechelt.jpg">
+    </a-assets>
+
+    <a-sky src="#panorama"></a-sky>
+
+    <a-entity camera look-controls
+      position="0 0 0">
+    </a-entity>
+
+  </a-scene>
+
+  <p style="text-align:center;color:#647477;">
+    Сынақ панорамасы. Кейін тарихи орындардың
+    нақты 360° фотосуреттерін орналастырамыз.
+  </p>
+</section>
+<div id="info">
+  <h2 id="placeTitle"></h2>
+  <p id="placeText"></p>
+  <button onclick="closeInfo()">Жабу</button>
+ </div>
+
+ <section id="about">
+  <h2>Жоба туралы</h2>
+  <p style="text-align:center;line-height:1.7">
+  «Тарихи мекен» – Қазақстанның тарихи мұрасын
+  заманауи цифрлық технологиялар арқылы зерттеуге
+  арналған виртуалды саяхат жобасы.
+  </p>
+ </section>
+</main>
+
+<footer>
+ © 2026 ТАРИХИ МЕКЕН | Виртуалды саяхат әлемі
+</footer>
+
+<script>
+const places=[
+ ["Қожа Ахмет Ясауи кесенесі",
+ "Кесене Түркістан қаласында орналасқан. Ол XIV ғасырда Әмір Темірдің бұйрығымен салынған. Бұл – Қазақстанның маңызды тарихи және сәулет ескерткіштерінің бірі."],
+ ["Отырар қалашығы",
+ "Отырар – Ұлы Жібек жолы бойында орналасқан көне қала. Ол ғылым, сауда және мәдениет орталығы болған."],
+ ["Таңбалы петроглифтері",
+ "Таңбалы – Алматы облысындағы жартастарға салынған ежелгі суреттерімен танымал тарихи кешен."],
+ ["Сарайшық қалашығы",
+ "Сарайшық – орта ғасырларда маңызды сауда және саяси орталық болған көне қала."]
+];
+
+function showInfo(i){
+ document.getElementById("placeTitle").textContent=places[i][0];
+ document.getElementById("placeText").textContent=places[i][1];
+ document.getElementById("info").style.display="block";
+ document.getElementById("info").scrollIntoView({behavior:"smooth"});
+}
+function closeInfo(){
+ document.getElementById("info").style.display="none";
+}
+</script>
+
+</body>
+}
